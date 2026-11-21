@@ -1,0 +1,30 @@
+<h2>Nova inscrição</h2>
+
+{{#if alunos.length}}
+  {{#if eventos.length}}
+    <form class="formulario" method="POST" action="/inscricoes/nova">
+      <label>Aluno
+        <select name="aluno_id" required>
+          <option value="">Selecione um aluno</option>
+          {{#each alunos}}
+            <option value="{{this.id}}">{{this.nome}} - {{this.curso}}</option>
+          {{/each}}
+        </select>
+      </label>
+      <label>Evento
+        <select name="evento_id" required>
+          <option value="">Selecione um evento</option>
+          {{#each eventos}}
+            <option value="{{this.id}}">{{this.titulo}} - {{this.tipo}}</option>
+          {{/each}}
+        </select>
+      </label>
+      <button class="botao" type="submit">Inscrever</button>
+      <a class="botao secundario" href="/inscricoes">Cancelar</a>
+    </form>
+  {{else}}
+    <p>Cadastre pelo menos um evento antes de fazer uma inscrição.</p>
+  {{/if}}
+{{else}}
+  <p>Cadastre pelo menos um aluno antes de fazer uma inscrição.</p>
+{{/if}}

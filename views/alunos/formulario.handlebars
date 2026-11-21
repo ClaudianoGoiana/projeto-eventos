@@ -1,0 +1,15 @@
+<h2>{{#if aluno}}Editar aluno{{else}}Novo aluno{{/if}}</h2>
+
+<form class="formulario" method="POST" action="{{acao}}">
+  <label>Nome
+    <input type="text" name="nome" value="{{aluno.nome}}" required>
+  </label>
+  <label>E-mail
+    <input type="email" name="email" value="{{aluno.email}}" required>
+  </label>
+  <label>Curso
+    <input type="text" name="curso" value="{{aluno.curso}}" required>
+  </label>
+  <button class="botao" type="submit">Salvar</button>
+  <a class="botao secundario" href="/alunos">Cancelar</a>
+</form>

@@ -1,0 +1,75 @@
+CREATE DATABASE IF NOT EXISTS eventos_db;
+USE eventos_db;
+
+CREATE TABLE IF NOT EXISTS alunos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  curso VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS eventos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(150) NOT NULL,
+  descricao TEXT,
+  tipo VARCHAR(50) NOT NULL,
+  data_evento DATE NOT NULL,
+  vagas INT NOT NULL DEFAULT 30,
+  status VARCHAR(20) NOT NULL DEFAULT 'Ativo'
+);
+
+CREATE TABLE IF NOT EXISTS inscricoes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  aluno_id INT NOT NULL,
+  evento_id INT NOT NULL,
+  presenca VARCHAR(20) NOT NULL DEFAULT 'Pendente',
+  FOREIGN KEY (aluno_id) REFERENCES alunos(id) ON DELETE CASCADE,
+  FOREIGN KEY (evento_id) REFERENCES eventos(id) ON DELETE CASCADE,
+  UNIQUE KEY inscricao_unica (aluno_id, evento_id)
+);
+
+INSERT IGNORE INTO alunos (nome, email, curso) VALUES
+('Ana Silva', 'ana@academico.edu', 'Ciência da Computação'),
+('Bruno Souza', 'bruno@academico.edu', 'Ciência da Computação'),
+('Carla Lima', 'carla@academico.edu', 'Sistemas de Informação');
+
+DELETE e1 FROM eventos e1
+JOIN eventos e2
+  ON e2.id < e1.id
+ AND e2.titulo = e1.titulo
+ AND e2.tipo = e1.tipo
+ AND e2.data_evento = e1.data_evento
+ AND COALESCE(e2.descricao, '') = COALESCE(e1.descricao, '');
+
+INSERT INTO eventos (titulo, descricao, tipo, data_evento, vagas, status)
+SELECT dados.titulo, dados.descricao, dados.tipo, dados.data_evento, dados.vagas, dados.status
+FROM (
+  SELECT 'Introdução à Inteligência Artificial' AS titulo,
+         'Palestra sobre conceitos básicos de IA.' AS descricao,
+         'Palestra' AS tipo,
+         '2026-12-05' AS data_evento,
+         50 AS vagas,
+         'Ativo' AS status
+  UNION ALL
+  SELECT 'Git e GitHub na prática',
+         'Minicurso sobre versionamento de código.',
+         'Minicurso',
+         '2026-12-10',
+         30,
+         'Ativo'
+  UNION ALL
+  SELECT 'Workshop de Desenvolvimento Web',
+         'Construção de uma página web completa.',
+         'Workshop',
+         '2026-11-27',
+         25,
+         'Ativo'
+) AS dados
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM eventos existentes
+  WHERE existentes.titulo = dados.titulo
+    AND existentes.tipo = dados.tipo
+    AND existentes.data_evento = dados.data_evento
+    AND COALESCE(existentes.descricao, '') = dados.descricao
+);

@@ -1,0 +1,29 @@
+<div class="titulo-pagina">
+  <h2>Alunos</h2>
+  <a class="botao" href="/alunos/novo">Novo aluno</a>
+</div>
+
+{{#if alunos.length}}
+  <table>
+    <thead>
+      <tr><th>Nome</th><th>E-mail</th><th>Curso</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+      {{#each alunos}}
+        <tr>
+          <td>{{this.nome}}</td>
+          <td>{{this.email}}</td>
+          <td>{{this.curso}}</td>
+          <td class="acoes">
+            <a class="botao pequeno" href="/alunos/{{this.id}}/editar">Editar</a>
+            <form method="POST" action="/alunos/{{this.id}}/excluir" onsubmit="return confirm('Excluir este aluno?');">
+              <button class="botao perigo pequeno" type="submit">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Nenhum aluno cadastrado.</p>
+{{/if}}

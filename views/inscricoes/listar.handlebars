@@ -1,0 +1,39 @@
+<div class="titulo-pagina">
+  <h2>Inscrições e participação</h2>
+  <a class="botao" href="/inscricoes/nova">Nova inscrição</a>
+</div>
+
+{{#if inscricoes.length}}
+  <table>
+    <thead>
+      <tr><th>Aluno</th><th>Evento</th><th>Tipo</th><th>Data</th><th>Participação</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+      {{#each inscricoes}}
+        <tr>
+          <td>{{this.aluno}}</td>
+          <td>{{this.evento}}</td>
+          <td>{{this.tipo}}</td>
+          <td>{{this.data_evento}}</td>
+          <td>
+            <form method="POST" action="/inscricoes/{{this.id}}/presenca" class="linha-form">
+              <select name="presenca">
+                <option value="Pendente" {{#if (eq this.presenca "Pendente")}}selected{{/if}}>Pendente</option>
+                <option value="Presente" {{#if (eq this.presenca "Presente")}}selected{{/if}}>Presente</option>
+                <option value="Ausente" {{#if (eq this.presenca "Ausente")}}selected{{/if}}>Ausente</option>
+              </select>
+              <button class="botao pequeno" type="submit">Atualizar</button>
+            </form>
+          </td>
+          <td>
+            <form method="POST" action="/inscricoes/{{this.id}}/excluir" onsubmit="return confirm('Cancelar esta inscrição?');">
+              <button class="botao perigo pequeno" type="submit">Cancelar</button>
+            </form>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Nenhuma inscrição realizada.</p>
+{{/if}}

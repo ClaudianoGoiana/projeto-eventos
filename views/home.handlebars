@@ -1,0 +1,37 @@
+<section class="boas-vindas">
+  <h2>Painel do sistema</h2>
+  <p>Gerencie alunos, eventos acadêmicos e inscrições em um único lugar.</p>
+</section>
+
+<section class="cards">
+  <article class="card">
+    <span>{{totais.alunos}}</span>
+    <p>Alunos cadastrados</p>
+  </article>
+  <article class="card">
+    <span>{{totais.eventos}}</span>
+    <p>Eventos cadastrados</p>
+  </article>
+  <article class="card">
+    <span>{{totais.inscricoes}}</span>
+    <p>Inscrições realizadas</p>
+  </article>
+</section>
+
+<section>
+  <h2>Próximos eventos ativos</h2>
+  {{#if proximos.length}}
+    <div class="lista-eventos">
+      {{#each proximos}}
+        <article class="item">
+          <h3>{{this.titulo}}</h3>
+          <p><strong>Tipo:</strong> {{this.tipo}}</p>
+          <p><strong>Data:</strong> {{this.data_evento}}</p>
+          <p>{{this.descricao}}</p>
+        </article>
+      {{/each}}
+    </div>
+  {{else}}
+    <p>Nenhum evento ativo próximo.</p>
+  {{/if}}
+</section>

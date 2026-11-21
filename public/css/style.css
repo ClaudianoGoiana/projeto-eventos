@@ -1,0 +1,230 @@
+:root {
+  --azul: #1f4e79;
+  --azul-claro: #dceaf7;
+  --cinza: #f4f6f8;
+  --texto: #263238;
+  --vermelho: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--texto);
+  background: var(--cinza);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.topo {
+  background: var(--azul);
+  color: white;
+  padding: 14px 0;
+}
+
+.topo .container,
+.topo nav,
+.titulo-pagina,
+.acoes,
+.linha-form {
+  display: flex;
+  align-items: center;
+}
+
+.topo .container {
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.topo h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.topo a {
+  color: white;
+  text-decoration: none;
+}
+
+.topo nav {
+  gap: 18px;
+}
+
+.topo nav a {
+  font-weight: bold;
+}
+
+main {
+  flex: 1;
+  padding: 28px 0 40px;
+}
+
+footer {
+  background: #dfe4e8;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.boas-vindas,
+.card,
+.item,
+.formulario,
+table {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.boas-vindas {
+  padding: 18px 22px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 20px 0 30px;
+}
+
+.card {
+  padding: 20px;
+  text-align: center;
+}
+
+.card span {
+  color: var(--azul);
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.card p {
+  margin-bottom: 0;
+}
+
+.lista-eventos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.item {
+  padding: 16px;
+}
+
+.titulo-pagina {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.botao {
+  display: inline-block;
+  border: 0;
+  border-radius: 5px;
+  padding: 9px 14px;
+  background: var(--azul);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.botao.secundario {
+  background: #667785;
+}
+
+.botao.perigo {
+  background: var(--vermelho);
+}
+
+.botao.pequeno {
+  padding: 6px 9px;
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e3e7ea;
+  text-align: left;
+}
+
+th {
+  background: var(--azul-claro);
+}
+
+.acoes,
+.linha-form {
+  gap: 8px;
+}
+
+.acoes form,
+.linha-form form {
+  margin: 0;
+}
+
+.formulario {
+  max-width: 700px;
+  padding: 20px;
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select,
+.linha-form select {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #bac4ca;
+  border-radius: 5px;
+  padding: 9px;
+  font: inherit;
+  background: white;
+}
+
+.linha-form select {
+  width: auto;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .topo .container {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .topo nav {
+    flex-wrap: wrap;
+  }
+
+  .cards,
+  .lista-eventos {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}

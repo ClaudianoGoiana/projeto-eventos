@@ -1,0 +1,32 @@
+<h2>{{#if evento}}Editar evento{{else}}Novo evento{{/if}}</h2>
+
+<form class="formulario" method="POST" action="{{acao}}">
+  <label>Título
+    <input type="text" name="titulo" value="{{evento.titulo}}" required>
+  </label>
+  <label>Descrição
+    <textarea name="descricao" rows="4">{{evento.descricao}}</textarea>
+  </label>
+  <label>Tipo
+    <select name="tipo" required>
+      <option value="">Selecione</option>
+      <option value="Palestra" {{#if (eq evento.tipo "Palestra")}}selected{{/if}}>Palestra</option>
+      <option value="Minicurso" {{#if (eq evento.tipo "Minicurso")}}selected{{/if}}>Minicurso</option>
+      <option value="Workshop" {{#if (eq evento.tipo "Workshop")}}selected{{/if}}>Workshop</option>
+    </select>
+  </label>
+  <label>Data
+    <input type="date" name="data_evento" value="{{evento.data_evento}}" required>
+  </label>
+  <label>Vagas
+    <input type="number" name="vagas" min="1" value="{{#if evento}}{{evento.vagas}}{{else}}30{{/if}}" required>
+  </label>
+  <label>Status
+    <select name="status">
+      <option value="Ativo" {{#if (eq evento.status "Ativo")}}selected{{/if}}>Ativo</option>
+      <option value="Cancelado" {{#if (eq evento.status "Cancelado")}}selected{{/if}}>Cancelado</option>
+    </select>
+  </label>
+  <button class="botao" type="submit">Salvar</button>
+  <a class="botao secundario" href="/eventos">Cancelar</a>
+</form>
