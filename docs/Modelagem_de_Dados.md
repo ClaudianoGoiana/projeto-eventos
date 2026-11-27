@@ -39,6 +39,8 @@ O projeto nao utiliza Sequelize. As operacoes SQL sao feitas diretamente com `my
               +-------------+
 ```
 
+![alt text](image.png)
+
 ## Tabela alunos
 
 | Campo | Tipo | Restricao | Descricao |
