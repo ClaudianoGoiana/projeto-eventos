@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protótipo — Sistema de Eventos Acadêmicos</title>
+  <style>
+    /* Visual de protótipo/wireframe navegável (propositalmente mais simples que a versão final) */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ececec;
+      color: #222;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Faixa discreta apenas indicando rota/RF do protótipo */
+    .faixa-proto {
+      background: #e0e0e0;
+      border-bottom: 1px dashed #888;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: #444;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: Consolas, monospace;
+    }
+
+    .container {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topo {
+      background: #d4d4d4;
+      border-bottom: 2px solid #888;
+      padding: 14px 0;
+    }
+
+    .topo .container,
+    .topo nav,
+    .titulo-pagina,
+    .acoes,
+    .linha-form {
+      display: flex;
+      align-items: center;
+    }
+
+    .topo .container {
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topo h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .topo a {
+      color: #111;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .topo nav {
+      gap: 16px;
+    }
+
+    .topo nav a {
+      font-weight: bold;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+    }
+
+    .topo nav a.ativo {
+      border: 1px dashed #444;
+      background: #fff;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 36px;
+    }
+
+    footer {
+      background: #dcdcdc;
+      border-top: 1px solid #aaa;
+      padding: 14px 0;
+      text-align: center;
+      font-size: 13px;
+      color: #444;
+    }
+
+    .boas-vindas,
+    .card,
+    .item,
+    .formulario,
+    table {
+      background: #fafafa;
+      border: 1px solid #999;
+    }
+
+    .boas-vindas {
+      padding: 16px 18px;
+    }
+
+    .boas-vindas h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .boas-vindas p {
+      margin: 0;
+      color: #444;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0 26px;
+    }
+
+    .card {
+      padding: 18px;
+      text-align: center;
+      border-style: dashed;
+    }
+
+    .card span {
+      display: block;
+      font-size: 28px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .card p {
+      margin: 6px 0 0;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .lista-eventos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .item {
+      padding: 14px;
+    }
+
+    .item h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .item p {
+      margin: 4px 0;
+      font-size: 14px;
+    }
+
+    .titulo-pagina {
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .titulo-pagina h2 {
+      margin: 0;
+    }
+
+    .botao {
+      display: inline-block;
+      border: 1px solid #555;
+      background: #d9d9d9;
+      color: #111;
+      padding: 7px 12px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .botao:hover {
+      background: #c8c8c8;
+    }
+
+    .botao.secundario {
+      background: #efefef;
+    }
+
+    .botao.perigo {
+      background: #e8d5d5;
+      border-color: #8b4a4a;
+      color: #5c1919;
+    }
+
+    .botao.pequeno {
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid #bbb;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #dedede;
+    }
+
+    .acoes,
+    .linha-form {
+      gap: 6px;
+    }
+
+    .formulario {
+      max-width: 650px;
+      padding: 18px;
+    }
+
+    .formulario label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .formulario input,
+    .formulario textarea,
+    .formulario select,
+    .linha-form select {
+      width: 100%;
+      margin-top: 5px;
+      border: 1px solid #888;
+      padding: 8px;
+      font: inherit;
+      background: #fff;
+    }
+
+    .linha-form select {
+      width: auto;
+      margin: 0;
+      padding: 5px 7px;
+    }
+
+    .msg-erro {
+      background: #f5e2e2;
+      border: 1px solid #a94442;
+      color: #7a1c1c;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .topo .container {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cards,
+      .lista-eventos {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="faixa-proto">
+    <span>[PROTÓTIPO WIREFRAME] Rota: <strong id="rotaInfo">GET /</strong></span>
+    <span id="rfInfo">RF07 — Painel com contagens gerais</span>
+  </div>
+
+  <header class="topo">
+    <div class="container">
+      <h1><a onclick="navegar('home')">Eventos Acadêmicos</a></h1>
+      <nav>
+        <a id="nav-alunos" onclick="navegar('alunos')">Alunos</a>
+        <a id="nav-eventos" onclick="navegar('eventos')">Eventos</a>
+        <a id="nav-inscricoes" onclick="navegar('inscricoes')">Inscrições</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="erroArea"></div>
+    <div id="conteudo"></div>
+  </main>
+
+  <footer>
+    <div class="container">Projeto didático - Ciência da Computação</div>
+  </footer>
+
+  <script>
+    let nextIds = { alunos: 4, eventos: 4, inscricoes: 1 };
+
+    let alunos = [
+      { id: 1, nome: "Ana Silva", email: "ana@academico.edu", curso: "Ciência da Computação" },
+      { id: 2, nome: "Bruno Souza", email: "bruno@academico.edu", curso: "Ciência da Computação" },
+      { id: 3, nome: "Carla Lima", email: "carla@academico.edu", curso: "Sistemas de Informação" }
+    ];
+
+    let eventos = [
+      {
+        id: 1,
+        titulo: "Introdução à Inteligência Artificial",
+        descricao: "Palestra sobre conceitos básicos de IA.",
+        tipo: "Palestra",
+        data_evento: "2026-12-05",
+        vagas: 50,
+        status: "Ativo"
+      },
+      {
+        id: 2,
+        titulo: "Git e GitHub na prática",
+        descricao: "Minicurso sobre versionamento de código.",
+        tipo: "Minicurso",
+        data_evento: "2026-12-10",
+        vagas: 30,
+        status: "Ativo"
+      },
+      {
+        id: 3,
+        titulo: "Workshop de Desenvolvimento Web",
+        descricao: "Construção de uma página web completa.",
+        tipo: "Workshop",
+        data_evento: "2026-11-27",
+        vagas: 25,
+        status: "Ativo"
+      }
+    ];
+
+    let inscricoes = [];
+
+    let telaAtual = "home";
+    let editId = null;
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function mostrarErro(msg) {
+      document.getElementById("erroArea").innerHTML = msg
+        ? `<div class="msg-erro">${esc(msg)}</div>`
+        : "";
+    }
+
+    function navegar(tela, id = null) {
+      telaAtual = tela;
+      editId = id;
+      mostrarErro("");
+
+      const mapa = {
+        "home": { rota: "GET /", rf: "RF07 — Painel com totais e próximos eventos", nav: "" },
+        "alunos": { rota: "GET /alunos", rf: "RF01 — Listar, editar e excluir alunos", nav: "alunos" },
+        "aluno-form": {
+          rota: id ? `GET /alunos/${id}/editar` : "GET /alunos/novo",
+          rf: "RF01 — Cadastrar / editar aluno",
+          nav: "alunos"
+        },
+        "eventos": { rota: "GET /eventos", rf: "RF02 — Listar, editar e excluir eventos", nav: "eventos" },
+        "evento-form": {
+          rota: id ? `GET /eventos/${id}/editar` : "GET /eventos/novo",
+          rf: "RF02 — Cadastrar / editar evento",
+          nav: "eventos"
+        },
+        "inscricoes": { rota: "GET /inscricoes", rf: "RF04 / RF05 — Presença e cancelamento", nav: "inscricoes" },
+        "inscricao-form": { rota: "GET /inscricoes/nova", rf: "RF03 / RF06 — Nova inscrição (sem duplicidade)", nav: "inscricoes" }
+      }[tela];
+
+      document.getElementById("rotaInfo").textContent = mapa.rota;
+      document.getElementById("rfInfo").textContent = mapa.rf;
+
+      ["alunos", "eventos", "inscricoes"].forEach(n => {
+        document.getElementById("nav-" + n).classList.toggle("ativo", mapa.nav === n);
+      });
+
+      render();
+    }
+
+    function render() {
+      const el = document.getElementById("conteudo");
+      if (telaAtual === "home") el.innerHTML = viewHome();
+      else if (telaAtual === "alunos") el.innerHTML = viewAlunos();
+      else if (telaAtual === "aluno-form") el.innerHTML = viewAlunoForm();
+      else if (telaAtual === "eventos") el.innerHTML = viewEventos();
+      else if (telaAtual === "evento-form") el.innerHTML = viewEventoForm();
+      else if (telaAtual === "inscricoes") el.innerHTML = viewInscricoes();
+      else if (telaAtual === "inscricao-form") el.innerHTML = viewInscricaoForm();
+    }
+
+    function viewHome() {
+      const hoje = new Date().toISOString().slice(0, 10);
+      const proximos = eventos
+        .filter(e => e.status === "Ativo" && e.data_evento >= hoje)
+        .sort((a, b) => a.data_evento.localeCompare(b.data_evento))
+        .slice(0, 5);
+
+      return `
+        <section class="boas-vindas">
+          <h2>Painel do sistema</h2>
+          <p>Gerencie alunos, eventos acadêmicos e inscrições em um único lugar.</p>
+        </section>
+
+        <section class="cards">
+          <article class="card">
+            <span>${alunos.length}</span>
+            <p>Alunos cadastrados</p>
+          </article>
+          <article class="card">
+            <span>${eventos.length}</span>
+            <p>Eventos cadastrados</p>
+          </article>
+          <article class="card">
+            <span>${inscricoes.length}</span>
+            <p>Inscrições realizadas</p>
+          </article>
+        </section>
+
+        <section>
+          <h2>Próximos eventos ativos</h2>
+          ${proximos.length ? `
+            <div class="lista-eventos">
+              ${proximos.map(ev => `
+                <article class="item">
+                  <h3>${esc(ev.titulo)}</h3>
+                  <p><strong>Tipo:</strong> ${esc(ev.tipo)}</p>
+                  <p><strong>Data:</strong> ${esc(ev.data_evento)}</p>
+                  <p>${esc(ev.descricao)}</p>
+                </article>
+              `).join("")}
+            </div>
+          ` : `<p>Nenhum evento ativo próximo.</p>`}
+        </section>
+      `;
+    }
+
+    function viewAlunos() {
+      const lista = [...alunos].sort((a, b) => a.nome.localeCompare(b.nome));
+      return `
+        <div class="titulo-pagina">
+          <h2>Alunos</h2>
+          <a class="botao" onclick="navegar('aluno-form')">Novo aluno</a>
+        </div>
+
+        ${lista.length ? `
+          <table>
+            <thead>
+              <tr><th>Nome</th><th>E-mail</th><th>Curso</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+              ${lista.map(a => `
+                <tr>
+                  <td>${esc(a.nome)}</td>
+                  <td>${esc(a.email)}</td>
+                  <td>${esc(a.curso)}</td>
+                  <td class="acoes">
+                    <a class="botao pequeno" onclick="navegar('aluno-form', ${a.id})">Editar</a>
+                    <button class="botao perigo pequeno" type="button" onclick="excluirAluno(${a.id})">Excluir</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        ` : `<p>Nenhum aluno cadastrado.</p>`}
+      `;
+    }
+
+    function viewAlunoForm() {
+      const aluno = editId ? alunos.find(a => a.id === editId) : null;
+      return `
+        <h2>${aluno ? "Editar aluno" : "Novo aluno"}</h2>
+        <form class="formulario" onsubmit="salvarAluno(event)">
+          <label>Nome
+            <input type="text" id="aNome" value="${esc(aluno?.nome || "")}" required>
+          </label>
+          <label>E-mail
+            <input type="email" id="aEmail" value="${esc(aluno?.email || "")}" required>
+          </label>
+          <label>Curso
+            <input type="text" id="aCurso" value="${esc(aluno?.curso || "")}" required>
+          </label>
+          <button class="botao" type="submit">Salvar</button>
+          <a class="botao secundario" onclick="navegar('alunos')">Cancelar</a>
+        </form>
+      `;
+    }
+
+    function salvarAluno(e) {
+      e.preventDefault();
+      const nome = document.getElementById("aNome").value.trim();
+      const email = document.getElementById("aEmail").value.trim();
+      const curso = document.getElementById("aCurso").value.trim();
+
+      const dup = alunos.find(a => a.email.toLowerCase() === email.toLowerCase() && a.id !== editId);
+      if (dup) {
+        mostrarErro("Não foi possível cadastrar o aluno. Verifique o e-mail.");
+        return;
+      }
+
+      if (editId) {
+        const idx = alunos.findIndex(a => a.id === editId);
+        alunos[idx] = { id: editId, nome, email, curso };
+      } else {
+        alunos.push({ id: nextIds.alunos++, nome, email, curso });
+      }
+      navegar("alunos");
+    }
+
+    function excluirAluno(id) {
+      if (!confirm("Excluir este aluno?")) return;
+      alunos = alunos.filter(a => a.id !== id);
+      inscricoes = inscricoes.filter(i => i.aluno_id !== id);
+      render();
+    }
+
+    function viewEventos() {
+      const lista = [...eventos].sort((a, b) => a.data_evento.localeCompare(b.data_evento));
+      return `
+        <div class="titulo-pagina">
+          <h2>Eventos</h2>
+          <a class="botao" onclick="navegar('evento-form')">Novo evento</a>
+        </div>
+
+        ${lista.length ? `
+          <table>
+            <thead>
+              <tr><th>Título</th><th>Tipo</th><th>Data</th><th>Vagas</th><th>Status</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+              ${lista.map(ev => `
+                <tr>
+                  <td>${esc(ev.titulo)}</td>
+                  <td>${esc(ev.tipo)}</td>
+                  <td>${esc(ev.data_evento)}</td>
+                  <td>${ev.vagas}</td>
+                  <td>${esc(ev.status)}</td>
+                  <td class="acoes">
+                    <a class="botao pequeno" onclick="navegar('evento-form', ${ev.id})">Editar</a>
+                    <button class="botao perigo pequeno" type="button" onclick="excluirEvento(${ev.id})">Excluir</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        ` : `<p>Nenhum evento cadastrado.</p>`}
+      `;
+    }
+
+    function viewEventoForm() {
+      const ev = editId ? eventos.find(e => e.id === editId) : null;
+      return `
+        <h2>${ev ? "Editar evento" : "Novo evento"}</h2>
+        <form class="formulario" onsubmit="salvarEvento(event)">
+          <label>Título
+            <input type="text" id="eTitulo" value="${esc(ev?.titulo || "")}" required>
+          </label>
+          <label>Descrição
+            <textarea id="eDesc" rows="4">${esc(ev?.descricao || "")}</textarea>
+          </label>
+          <label>Tipo
+            <select id="eTipo" required>
+              <option value="">Selecione</option>
+              <option value="Palestra" ${ev?.tipo === "Palestra" ? "selected" : ""}>Palestra</option>
+              <option value="Minicurso" ${ev?.tipo === "Minicurso" ? "selected" : ""}>Minicurso</option>
+              <option value="Workshop" ${ev?.tipo === "Workshop" ? "selected" : ""}>Workshop</option>
+            </select>
+          </label>
+          <label>Data
+            <input type="date" id="eData" value="${esc(ev?.data_evento || "")}" required>
+          </label>
+          <label>Vagas
+            <input type="number" id="eVagas" min="1" value="${ev ? ev.vagas : 30}" required>
+          </label>
+          <label>Status
+            <select id="eStatus">
+              <option value="Ativo" ${(!ev || ev.status === "Ativo") ? "selected" : ""}>Ativo</option>
+              <option value="Cancelado" ${ev?.status === "Cancelado" ? "selected" : ""}>Cancelado</option>
+            </select>
+          </label>
+          <button class="botao" type="submit">Salvar</button>
+          <a class="botao secundario" onclick="navegar('eventos')">Cancelar</a>
+        </form>
+      `;
+    }
+
+    function salvarEvento(e) {
+      e.preventDefault();
+      const dados = {
+        titulo: document.getElementById("eTitulo").value.trim(),
+        descricao: document.getElementById("eDesc").value.trim(),
+        tipo: document.getElementById("eTipo").value,
+        data_evento: document.getElementById("eData").value,
+        vagas: Number(document.getElementById("eVagas").value) || 30,
+        status: document.getElementById("eStatus").value
+      };
+
+      if (editId) {
+        const idx = eventos.findIndex(x => x.id === editId);
+        eventos[idx] = { id: editId, ...dados };
+      } else {
+        eventos.push({ id: nextIds.eventos++, ...dados });
+      }
+      navegar("eventos");
+    }
+
+    function excluirEvento(id) {
+      if (!confirm("Excluir este evento?")) return;
+      eventos = eventos.filter(e => e.id !== id);
+      inscricoes = inscricoes.filter(i => i.evento_id !== id);
+      render();
+    }
+
+    function viewInscricoes() {
+      const lista = inscricoes.map(i => {
+        const u = alunos.find(a => a.id === i.aluno_id);
+        const e = eventos.find(ev => ev.id === i.evento_id);
+        return {
+          id: i.id,
+          presenca: i.presenca,
+          aluno: u ? u.nome : "",
+          evento: e ? e.titulo : "",
+          tipo: e ? e.tipo : "",
+          data_evento: e ? e.data_evento : ""
+        };
+      });
+
+      return `
+        <div class="titulo-pagina">
+          <h2>Inscrições e participação</h2>
+          <a class="botao" onclick="navegar('inscricao-form')">Nova inscrição</a>
+        </div>
+
+        ${lista.length ? `
+          <table>
+            <thead>
+              <tr><th>Aluno</th><th>Evento</th><th>Tipo</th><th>Data</th><th>Participação</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+              ${lista.map(i => `
+                <tr>
+                  <td>${esc(i.aluno)}</td>
+                  <td>${esc(i.evento)}</td>
+                  <td>${esc(i.tipo)}</td>
+                  <td>${esc(i.data_evento)}</td>
+                  <td>
+                    <div class="linha-form">
+                      <select id="p-${i.id}">
+                        <option value="Pendente" ${i.presenca === "Pendente" ? "selected" : ""}>Pendente</option>
+                        <option value="Presente" ${i.presenca === "Presente" ? "selected" : ""}>Presente</option>
+                        <option value="Ausente" ${i.presenca === "Ausente" ? "selected" : ""}>Ausente</option>
+                      </select>
+                      <button class="botao pequeno" type="button" onclick="atualizarPresenca(${i.id})">Atualizar</button>
+                    </div>
+                  </td>
+                  <td>
+                    <button class="botao perigo pequeno" type="button" onclick="cancelarInscricao(${i.id})">Cancelar</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        ` : `<p>Nenhuma inscrição realizada.</p>`}
+      `;
+    }
+
+    function viewInscricaoForm() {
+      if (!alunos.length) return `<h2>Nova inscrição</h2><p>Cadastre pelo menos um aluno antes de fazer uma inscrição.</p>`;
+      if (!eventos.length) return `<h2>Nova inscrição</h2><p>Cadastre pelo menos um evento antes de fazer uma inscrição.</p>`;
+
+      return `
+        <h2>Nova inscrição</h2>
+        <form class="formulario" onsubmit="criarInscricao(event)">
+          <label>Aluno
+            <select id="iAluno" required>
+              <option value="">Selecione um aluno</option>
+              ${alunos.map(a => `<option value="${a.id}">${esc(a.nome)} - ${esc(a.curso)}</option>`).join("")}
+            </select>
+          </label>
+          <label>Evento
+            <select id="iEvento" required>
+              <option value="">Selecione um evento</option>
+              ${eventos.map(ev => `<option value="${ev.id}">${esc(ev.titulo)} - ${esc(ev.tipo)}</option>`).join("")}
+            </select>
+          </label>
+          <button class="botao" type="submit">Inscrever</button>
+          <a class="botao secundario" onclick="navegar('inscricoes')">Cancelar</a>
+        </form>
+      `;
+    }
+
+    function criarInscricao(e) {
+      e.preventDefault();
+      const aluno_id = Number(document.getElementById("iAluno").value);
+      const evento_id = Number(document.getElementById("iEvento").value);
+      const ev = eventos.find(x => x.id === evento_id);
+
+      if (!ev) {
+        mostrarErro("Evento não encontrado.");
+        return;
+      }
+
+      const qtd = inscricoes.filter(i => i.evento_id === evento_id).length;
+      if (qtd >= ev.vagas) {
+        mostrarErro("Este evento não possui vagas disponíveis.");
+        return;
+      }
+
+      if (inscricoes.some(i => i.aluno_id === aluno_id && i.evento_id === evento_id)) {
+        mostrarErro("Não foi possível realizar a inscrição. Verifique se ela já existe.");
+        return;
+      }
+
+      inscricoes.push({ id: nextIds.inscricoes++, aluno_id, evento_id, presenca: "Pendente" });
+      navegar("inscricoes");
+    }
+
+    function atualizarPresenca(id) {
+      const val = document.getElementById("p-" + id).value;
+      const idx = inscricoes.findIndex(i => i.id === id);
+      if (idx >= 0) inscricoes[idx].presenca = val;
+      render();
+    }
+
+    function cancelarInscricao(id) {
+      if (!confirm("Cancelar esta inscrição?")) return;
+      inscricoes = inscricoes.filter(i => i.id !== id);
+      render();
+    }
+
+    navegar("home");
+  </script>
+</body>
+</html>
